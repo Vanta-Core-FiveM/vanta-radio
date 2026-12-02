@@ -1,55 +1,21 @@
 Config = {}
 
-Config.RadioItem = 'radio'
+Config.RadioItem = 'radio'  -- Needed to use the radio and to stay on a channel (checked on the server)
+Config.MaxFrequency = 500   -- Channels go from 0.01 to this, in steps of 0.01
+Config.OpenKey = ''         -- Optional key to open the radio (e.g. 'F9'); empty: use the item
 
 --[[
-    RestrictedChannels Configuration
+    Restricted channels, enforced on the server (pma-voice's addChannelCheck, plus a check every few seconds).
+    A whole number covers its sub-channels too: [1] also restricts 1.01 to 1.99.
 
-    Supports both jobs and gangs for channel restrictions.
-    Players with a matching job (when on duty) OR matching gang can access the channel.
-
-    Format:
     [channel] = {
-        jobs = { "job1", "job2" },           -- Optional: list of allowed jobs (requires onduty)
-        gangs = { "gang1", "gang2" },        -- Optional: list of allowed gangs
+        jobs = { 'police', 'leo' },   -- job names or job types, on duty
+        gangs = { 'ballas' },         -- gang names
     }
-
-    Examples:
-    - Job-only channel: [1] = { jobs = { "police", "ambulance" } }
-    - Gang-only channel: [500] = { gangs = { "ballas", "vagos" } }
-    - Mixed channel: [999] = { jobs = { "police" }, gangs = { "lostmc" } }
 ]]
-Config.RestrictedChannels = {
-    [1] = {
-        jobs = { "police", "ambulance" }
-    },
-    [2] = {
-        jobs = { "police", "ambulance" }
-    },
-    [3] = {
-        jobs = { "police", "ambulance" }
-    },
-    [4] = {
-        jobs = { "police", "ambulance" }
-    },
-    [5] = {
-        jobs = { "police", "ambulance" }
-    },
-    [6] = {
-        jobs = { "police", "ambulance" }
-    },
-    [7] = {
-        jobs = { "police", "ambulance" }
-    },
-    [8] = {
-        jobs = { "police", "ambulance" }
-    },
-    [9] = {
-        jobs = { "police", "ambulance" }
-    },
-    [10] = {
-        jobs = { "police", "ambulance" }
-    }
-}
+Config.RestrictedChannels = {}
+for channel = 1, 10 do
+    Config.RestrictedChannels[channel] = { jobs = { 'police', 'leo', 'ambulance', 'ems' } }
+end
 
-Config.MaxFrequency = 500
+Config.CheckInterval = 3000 -- How often (ms) the server re-checks everyone on a channel (item, duty, down)

@@ -10,7 +10,7 @@ local Translations ={
     ['increase_radio_volume'] = 'Das Radio ist bereits auf der niedrigsten Lautstärke eingestellt',
 }
 
-if GetConvar('qb_locale', 'en') == 'de' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'de' then
     Lang = Locale:new({
         phrases = Translations,
         warnOnMissing = true,

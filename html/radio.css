@@ -1,0 +1,29 @@
+/* vanta-radio: the handheld radio. Components and colours come from vanta.css. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+.is-hidden { display: none !important; }
+button, input { font-family: inherit; }
+
+.radio { position: fixed; right: 4vw; bottom: 6vh; width: 248px; animation: radio-in 0.2s var(--v-ease) both; }
+@keyframes radio-in { from { opacity: 0; transform: translateY(24px); } }
+.radio__antenna { width: 16px; height: 70px; margin-left: 34px; border-radius: 8px 8px 2px 2px; background: linear-gradient(90deg, #1b1b22, #2a2a33); border: 1px solid var(--v-border); }
+.radio__body { padding: 14px; display: grid; gap: 12px; border-radius: 26px; background: rgba(10, 11, 15, 0.94); }
+.radio__top { display: flex; align-items: center; justify-content: space-between; }
+.radio__knob { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--v-border-strong); background: var(--v-surface); color: var(--v-text); font-size: 18px; cursor: pointer; }
+.radio__knob:hover { background: var(--v-accent-soft); border-color: var(--v-accent-line); }
+
+.radio__screen {
+    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px 8px; padding: 12px 14px; border-radius: 14px;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--v-accent) 22%, #0b0f0c), #07090a);
+    box-shadow: inset 0 0 0 1px var(--v-accent-line), inset 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+.radio__status { grid-column: 1 / -1; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--v-text-3); }
+.radio__status.is-on { color: var(--v-success); }
+.radio__freq { width: 100%; border: 0; outline: 0; background: transparent; color: var(--v-text); font: 700 30px/1 var(--v-mono); letter-spacing: 0.02em; }
+.radio__freq::placeholder { color: var(--v-text-3); }
+.radio__unit { font-size: 12px; font-weight: 700; color: var(--v-accent-hi); padding-bottom: 4px; }
+
+.radio__keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.radio__keys button { height: 36px; border: 0; border-radius: 10px; cursor: pointer; color: var(--v-text); background: var(--v-surface); box-shadow: inset 0 0 0 1px var(--v-border); font: 650 15px/1 var(--v-mono); }
+.radio__keys button:hover { background: var(--v-surface-hover); }
+.radio__row { display: flex; gap: 6px; }
+.radio__row .v-btn { flex: 1; height: 36px; padding: 0 8px; font-size: 12px; }

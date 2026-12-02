@@ -1,31 +1,34 @@
 fx_version 'cerulean'
 game 'gta5'
+lua54 'yes'
+name 'vanta-radio'
+author 'Vanta Core (based on qb-radio)'
+description 'Handheld radio for Vanta Core on pma-voice: the item, channels and restricted channels are checked by the server'
+version '2.0.0'
+repository 'https://github.com/Vanta-Core-FiveM/vanta-radio'
 
-description 'QB-Radio'
-version '1.2.2'
+-- Resources that use qb-radio's events and IsRadioOn export keep working.
+provide 'qb-radio'
 
-shared_script {
-  '@qb-core/shared/locale.lua',
-  'locales/en.lua',
-  'locales/*.lua',
-  'config.lua'
+shared_scripts {
+    '@vanta-core/shared/locale.lua',
+    'locales/en.lua',
+    'locales/*.lua',
+    'config.lua',
 }
+client_script 'client/main.lua'
+server_script 'server/main.lua'
 
-client_scripts {
-  'client.lua',
-}
-
-server_script 'server.lua'
-
-ui_page('html/ui.html')
+ui_page 'html/index.html'
 
 files {
-  'html/ui.html',
-  'html/js/script.js',
-  'html/css/style.css',
-  'html/img/radio*.png'
+    'html/index.html',
+    'html/vanta.css',
+    'html/radio.css',
+    'html/app.js',
 }
 
-dependency 'pma-voice'
-
-lua54 'yes'
+dependencies {
+    'vanta-core',
+    'pma-voice',
+}

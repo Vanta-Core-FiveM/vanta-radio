@@ -10,7 +10,7 @@ local Translations ={
     ['increase_radio_volume'] = 'De radio staat al op het minimale volume!',
 }
 
-if GetConvar('qb_locale', 'en') == 'nl' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'nl' then
     Lang = Locale:new({
         phrases = Translations,
         warnOnMissing = true,

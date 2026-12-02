@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>vanta-radio</title>
+<link rel="stylesheet" href="vanta.css">
+<link rel="stylesheet" href="radio.css">
+</head>
+<body class="v-root">
+    <div class="radio is-hidden" id="radio">
+        <div class="radio__antenna"></div>
+        <div class="radio__body v-panel">
+            <div class="radio__top">
+                <button type="button" class="radio__knob" data-act="vol-" title="Volume down">−</button>
+                <span class="v-eyebrow">Vol <span class="v-num" id="vol">50</span></span>
+                <button type="button" class="radio__knob" data-act="vol+" title="Volume up">+</button>
+            </div>
+            <div class="radio__screen">
+                <div class="radio__status" id="status">OFF</div>
+                <input class="radio__freq v-num" id="freq" inputmode="decimal" maxlength="6" placeholder="0.00" autocomplete="off">
+                <div class="radio__unit">MHz</div>
+            </div>
+            <div class="radio__keys" id="keys"></div>
+            <div class="radio__row">
+                <button type="button" class="v-btn" data-act="ch-" title="Channel down">CH −</button>
+                <button type="button" class="v-btn v-btn--primary" data-act="join">Join</button>
+                <button type="button" class="v-btn" data-act="ch+" title="Channel up">CH +</button>
+            </div>
+            <div class="radio__row">
+                <button type="button" class="v-btn v-btn--danger" data-act="leave">Power off</button>
+                <button type="button" class="v-btn" data-act="close">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
